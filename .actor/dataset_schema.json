@@ -1,0 +1,134 @@
+{
+    "actorSpecification": 1,
+    "fields": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "type": "object",
+        "properties": {
+            "inputUrl": { "type": "string" },
+            "url": { "type": "string" },
+            "domain": { "type": "string" },
+            "status": { "type": "string" },
+            "httpStatus": { "type": ["integer", "null"] },
+            "errorMessage": { "type": ["string", "null"] },
+            "pageTitle": { "type": "string" },
+            "contactFound": { "type": "boolean" },
+            "charged": { "type": "boolean" },
+            "primaryEmail": { "type": ["string", "null"] },
+            "primaryEmailMxVerified": { "type": ["boolean", "null"] },
+            "emails": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "emailCount": { "type": "integer" },
+            "mxVerifiedEmails": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "emailDetails": {
+                "type": "array",
+                "items": { "type": "object" }
+            },
+            "phones": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "phoneCount": { "type": "integer" },
+            "socials": {
+                "type": "object"
+            },
+            "socialCount": { "type": "integer" },
+            "linkedin": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "twitter": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "facebook": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "instagram": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "youtube": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "tiktok": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "github": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "pagesCrawled": {
+                "type": "array",
+                "items": { "type": "string" }
+            },
+            "pagesCrawledCount": { "type": "integer" },
+            "extractedAt": { "type": "string" }
+        },
+        "required": [
+            "inputUrl",
+            "domain",
+            "status",
+            "contactFound",
+            "charged",
+            "emails",
+            "phones",
+            "socials"
+        ]
+    },
+    "views": {
+        "overview": {
+            "title": "Extracted Website Contacts",
+            "transformation": {
+                "fields": [
+                    "domain",
+                    "status",
+                    "contactFound",
+                    "charged",
+                    "primaryEmail",
+                    "primaryEmailMxVerified",
+                    "emails",
+                    "phones",
+                    "linkedin",
+                    "twitter",
+                    "facebook",
+                    "instagram",
+                    "youtube",
+                    "tiktok",
+                    "github",
+                    "pagesCrawledCount",
+                    "pageTitle"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "domain": { "label": "Domain", "format": "text" },
+                    "status": { "label": "Status", "format": "text" },
+                    "contactFound": { "label": "Contact Found", "format": "boolean" },
+                    "charged": { "label": "Charged", "format": "boolean" },
+                    "primaryEmail": { "label": "Primary Email", "format": "text" },
+                    "primaryEmailMxVerified": { "label": "MX Valid", "format": "boolean" },
+                    "emails": { "label": "Emails", "format": "array" },
+                    "phones": { "label": "Phones", "format": "array" },
+                    "linkedin": { "label": "LinkedIn", "format": "array" },
+                    "twitter": { "label": "X / Twitter", "format": "array" },
+                    "facebook": { "label": "Facebook", "format": "array" },
+                    "instagram": { "label": "Instagram", "format": "array" },
+                    "youtube": { "label": "YouTube", "format": "array" },
+                    "tiktok": { "label": "TikTok", "format": "array" },
+                    "github": { "label": "GitHub", "format": "array" },
+                    "pagesCrawledCount": { "label": "Pages", "format": "number" },
+                    "pageTitle": { "label": "Page Title", "format": "text" }
+                }
+            }
+        }
+    }
+}
