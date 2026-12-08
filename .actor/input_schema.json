@@ -1,0 +1,72 @@
+{
+    "title": "Website Email, Phone & Social Media Scraper Input",
+    "description": "Provide website URLs or domains to extract emails (with optional MX verification), phone numbers, and social media links. Fair billing: by default, you are only charged when at least one email, phone number, or social profile is found.",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Start URLs",
+            "type": "array",
+            "description": "List of website URLs to scrape. Each domain is deduplicated automatically.",
+            "editor": "requestListSources",
+            "prefill": [
+                { "url": "https://apify.com" },
+                { "url": "https://supabase.com" },
+                { "url": "https://cal.com" }
+            ]
+        },
+        "domains": {
+            "title": "Domains / URLs (Simple List)",
+            "type": "array",
+            "description": "Optional alternative to Start URLs: plain domains or URLs (e.g. stripe.com, https://cal.com).",
+            "editor": "stringList",
+            "items": {
+                "type": "string"
+            }
+        },
+        "maxPagesPerDomain": {
+            "title": "Max Pages Per Domain",
+            "type": "integer",
+            "description": "Maximum number of pages to crawl per domain, including the homepage and auto-discovered high-value subpages (/contact, /about, /team, /imprint, /privacy, /support).",
+            "default": 3,
+            "minimum": 1,
+            "maximum": 10
+        },
+        "verifyMx": {
+            "title": "Verify Email MX Records",
+            "type": "boolean",
+            "description": "Verify each extracted email domain via DNS MX lookup and mark mxVerified true/false.",
+            "default": true
+        },
+        "chargeOnlyIfContactFound": {
+            "title": "Charge Only If Contact Found",
+            "type": "boolean",
+            "description": "Fair Pay-Per-Event billing: trigger the contact-extracted charge event only when at least one email, phone number, or social link is extracted.",
+            "default": true
+        },
+        "maxConcurrency": {
+            "title": "Max Concurrency",
+            "type": "integer",
+            "description": "Number of websites to scrape concurrently.",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 30
+        },
+        "requestTimeoutSecs": {
+            "title": "HTTP Request Timeout (Seconds)",
+            "type": "number",
+            "description": "Per-page HTTP timeout in seconds.",
+            "default": 12,
+            "minimum": 3,
+            "maximum": 30
+        },
+        "maxDomains": {
+            "title": "Max Domains",
+            "type": "integer",
+            "description": "Maximum number of unique domains to process in a single run.",
+            "default": 1000,
+            "minimum": 1,
+            "maximum": 5000
+        }
+    }
+}
