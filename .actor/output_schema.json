@@ -1,0 +1,18 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Website Email, Phone & Social Contact Extractor Output",
+    "description": "Structured website contact records including MX-verified emails, phone numbers, social media profiles, crawled pages, and fair billing status.",
+    "type": "object",
+    "properties": {
+        "results": {
+            "type": "string",
+            "title": "Extracted Website Contacts Dataset",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Run Summary Metrics",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        }
+    }
+}
