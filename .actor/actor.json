@@ -1,0 +1,16 @@
+{
+    "actorSpecification": 1,
+    "name": "website-email-phone-social-scraper",
+    "title": "Website Email, Phone & Social Media Scraper (Zero-Browser, MX Verified)",
+    "description": "Fast, zero-browser contact scraper that extracts MX-verified emails (including Cloudflare cfemail and obfuscated addresses), phone numbers, and 7 social media profiles across homepages and contact/about subpages. Fair Pay-Per-Event billing: pay only when a contact is actually found.",
+    "version": "1.0",
+    "buildTag": "latest",
+    "meta": {
+        "templateId": "python-empty"
+    },
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "../Dockerfile"
+}
